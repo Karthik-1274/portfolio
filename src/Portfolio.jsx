@@ -1,5 +1,6 @@
 import profile from './profile.jpeg'
 import Works from './Works';
+import { Link } from "react-router-dom";
 
 export default function PortfolioPreview() {
   return (
@@ -19,7 +20,8 @@ export default function PortfolioPreview() {
       <nav className="fixed top-0 left-0 w-full backdrop-blur-md bg-black/20 border-b border-white/10 z-50">
         <div className="max-w-7xl mx-auto px-6 py-4 flex justify-between items-center">
           <h1 className="text-2xl font-bold tracking-wide bg-gradient-to-r from-violet-400 to-blue-400 bg-clip-text text-transparent">
-            Mr KK
+            {/* Mr KK */}
+            N Karthik
           </h1>
 
           <div className="hidden md:flex gap-8 text-sm text-gray-300">
@@ -28,7 +30,13 @@ export default function PortfolioPreview() {
             <a href="#projects" className="hover:text-violet-400 transition text-decoration-none">Projects</a>
             <a href="#skills" className="hover:text-violet-400 transition text-decoration-none">Skills</a>
             <a href="#contact" className="hover:text-violet-400 transition text-decoration-none">Contact</a>
-            <a href="#" className="hover:text-violet-400 transition text-decoration-none">Works</a>
+            {/* <a href="#" className="hover:text-violet-400 transition text-decoration-none">Works</a> */}
+            <Link
+  to="/works"
+  className="hover:text-violet-400 transition text-decoration-none"
+>
+  Works
+</Link>
           </div>
         </div>
       </nav>
@@ -41,7 +49,7 @@ export default function PortfolioPreview() {
         {/* LEFT CONTENT */}
         <div>
           <p className="text-violet-400 font-semibold mb-4 tracking-widest">
-            AIML STUDENT • FULL STACK DEVELOPER
+            FULL STACK DEVELOPER
           </p>
 
           <h1 className="text-5xl md:text-7xl font-black leading-tight mb-6">
@@ -82,8 +90,8 @@ export default function PortfolioPreview() {
             />
 
             <div className="absolute bottom-0 left-0 w-full bg-gradient-to-t from-black/80 to-transparent p-6">
-              <h2 className="text-2xl font-bold">Mr KK</h2>
-              <p className="text-violet-300 mt-1">AI & Full Stack Developer</p>
+              <h2 className="text-2xl font-bold">N Karthik</h2>
+              <p className="text-violet-300 mt-1">Full Stack Developer</p>
             </div>
           </div>
         </div>
@@ -194,14 +202,14 @@ export default function PortfolioPreview() {
       live: "https://www.wisda.in/",
     },
 
-    {
-      title: "SS Builders AR/VR",
-      image: "/projects/ssbuilders.png",
-      desc: "Immersive 360° virtual tours with hotspot navigation and interactive real-estate experiences.",
-      tech: ["AR/VR", "JavaScript", "360 Tours"],
-      github: "https://github.com/Karthik-1274/ssbuild",
-      live: "https://ssb.free.je/",
-    },
+    // {
+    //   title: "SS Builders AR/VR",
+    //   image: "/projects/ssbuilders.png",
+    //   desc: "Immersive 360° virtual tours with hotspot navigation and interactive real-estate experiences.",
+    //   tech: ["AR/VR", "JavaScript", "360 Tours"],
+    //   github: "https://github.com/Karthik-1274/ssbuild",
+    //   live: "https://ssb.free.je/",
+    // },
     {
   title: "SSVD Events",
   image: "/projects/ssvd.png",
@@ -228,7 +236,9 @@ export default function PortfolioPreview() {
 }
   ].map((project, index) => (
 
-    <div key={index} className="group bg-white/5 border border-white/10 rounded-3xl overflow-hidden backdrop-blur-xl hover:-translate-y-3 hover:border-blue-400/30 transition-all duration-500" > {/* PROJECT IMAGE */} <div className="h-56 overflow-hidden"> <img src={project.image} alt={project.title} className="w-full h-full object-cover group-hover:scale-110 transition duration-700" /> </div> {/* CONTENT */} <div className="p-6"> <h3 className="text-2xl font-bold text-white mb-3"> {project.title} </h3> <p className="text-gray-400 text-sm leading-relaxed mb-5"> {project.desc} </p> {/* TECH STACK */} <div className="flex flex-wrap gap-2 mb-6"> {project.tech.map((item, i) => ( <span key={i} className="px-3 py-1 rounded-full bg-blue-500/10 text-blue-300 text-xs border border-blue-500/20" > {item} </span> ))} </div> {/* BUTTONS */} <div className="flex gap-3"> <a href={project.github} target="_blank" className="px-4 py-2 rounded-xl border border-white/10 hover:border-blue-400/40 text-sm text-decoration-none " > GitHub </a> <a href={project.live} target="_blank" className="px-4 py-2 rounded-xl bg-gradient-to-r from-blue-500 to-cyan-400 text-sm text-white text-decoration-none" > Live Demo </a> </div> </div> </div>
+    <div key={index} className="group bg-white/5 border border-white/10 rounded-3xl overflow-hidden backdrop-blur-xl hover:-translate-y-3 hover:border-blue-400/30 transition-all duration-500" > {/* PROJECT IMAGE */} <div className="h-56 overflow-hidden"> <img src={project.image} alt={project.title} className="w-full h-full object-cover group-hover:scale-110 transition duration-700" /> </div> {/* CONTENT */} <div className="p-6"> <h3 className="text-2xl font-bold text-white mb-3"> {project.title} </h3> <p className="text-gray-400 text-sm leading-relaxed mb-5"> {project.desc} </p> {/* TECH STACK */} <div className="flex flex-wrap gap-2 mb-6"> {project.tech.map((item, i) => ( <span key={i} className="px-3 py-1 rounded-full bg-blue-500/10 text-blue-300 text-xs border border-blue-500/20" > {item} </span> ))} </div> {/* BUTTONS */} <div className="flex gap-3">
+       {/* <a href={project.github} target="_blank" className="px-4 py-2 rounded-xl border border-white/10 hover:border-blue-400/40 text-sm text-decoration-none " > GitHub </a> */}
+        <a href={project.live} target="_blank" className="px-4 py-2 rounded-xl bg-gradient-to-r from-blue-500 to-cyan-400 text-sm text-white text-decoration-none" > Live Demo </a> </div> </div> </div>
 
   ))}
 
@@ -613,7 +623,7 @@ export default function PortfolioPreview() {
 </section>
 
     </div>
-    <Works/>
+    {/* <Works/> */}
     </>
   );
 }
