@@ -1,8 +1,10 @@
 import profile from './profile.jpeg'
 import Works from './Works';
 import { Link } from "react-router-dom";
+import { useNavigate } from "react-router-dom";
 
 export default function PortfolioPreview() {
+  const navigate = useNavigate();
   return (
   <>
     {/* <div className="min-h-screen bg-gradient-to-br from-[#0b1020] via-[#121933] to-[#1b1440] text-white overflow-x-hidden"> */}
@@ -55,7 +57,7 @@ export default function PortfolioPreview() {
           <h1 className="text-5xl md:text-7xl font-black leading-tight mb-6">
             Building
             <span className="bg-gradient-to-r from-violet-400 via-blue-400 to-cyan-300 bg-clip-text text-transparent">
-              {" "}AI & Web
+              {" "}Web
             </span>
             <br />
             Experiences.
@@ -68,7 +70,7 @@ export default function PortfolioPreview() {
           </p>
 
           <div className="flex gap-4 flex-wrap">
-            <button className="px-7 py-3 rounded-2xl bg-gradient-to-r from-violet-500 to-blue-500 hover:scale-105 transition-all duration-300 shadow-2xl shadow-violet-500/30 font-semibold">
+            <button  onClick={() => navigate("/works")} className="px-7 py-3 rounded-2xl bg-gradient-to-r from-violet-500 to-blue-500 hover:scale-105 transition-all duration-300 shadow-2xl shadow-violet-500/30 font-semibold">
               View Projects
             </button>
 
@@ -131,8 +133,8 @@ export default function PortfolioPreview() {
             </div>
 
             <div className="bg-gradient-to-br from-blue-500/20 to-indigo-500/20 p-6 rounded-3xl border border-white/10">
-              <h3 className="text-4xl font-black mb-2">Full</h3>
-              <p className="text-gray-300">Stack Development</p>
+              <h3 className="text-4xl font-black mb-2">Full Stack</h3>
+              <p className="text-gray-300">Development</p>
             </div>
           </div>
         </div>
@@ -184,23 +186,30 @@ export default function PortfolioPreview() {
         <div className="grid md:grid-cols-3 gap-8">
 
   {[
+       {
+  title: "SSVD Events",
+  image: "/projects/ssvd.png",
+  desc: "Real-world image management platform enabling structured browsing of large image collections through responsive and user-friendly interfaces.",
+  tech: ["HTML5", "CSS3","Flask", "JavaScript", "Responsive Design"],
+  github: "https://github.com/Karthik-1274/image-viewer-frontend",
+  live: "https://shreesiddhivinayakaflowerdecorations.netlify.app",
+},
     {
-      title: "Dog Breed Prediction",
-      image: "/projects/dogbreed.png",
-      desc: "AI-powered application that predicts dog breeds using TensorFlow and Flask with confidence scores and prediction history.",
-      tech: ["Flask", "TensorFlow", "SQLite"],
-      github: "https://github.com/Karthik-1274/Full-Stack_MiniProject",
-      live: "https://huggingface.co/spaces/Karthik-1274/FullStack-miniproject",
-    },
-
-    {
-      title: "Wisda Energy",
-      image: "/projects/wisda.png",
-      desc: "Developed and maintained admin panel, responsive website, content management features and UI enhancements.",
-      tech: ["PHP", "MySQL", "JavaScript"],
-      github: "https://github.com/Karthik-1274/Wisda-Energy",
-      live: "https://www.wisda.in/",
-    },
+  title: "Black & Bold Media",
+  image: "/projects/bnb-home.png",
+  desc: "Modern digital agency website developed from a Figma design, featuring animated homepage sections, interactive particle effects, case study showcases, team profiles, and enquiry forms across multiple pages.",
+  tech: ["PHP","MySQL", "JavaScript", "HTML5", "CSS3", "CSS Animations"],
+  github: "#",
+  live: "https://www.blacknbold.in",
+},
+{
+  title: "Zenway Spaces",
+  image: "/projects/zenway.png",
+  desc: "Professional interior design and execution platform showcasing full home interiors, modular kitchens, wardrobes, 3D visualizations, and turnkey projects with a modern, user-friendly experience.",
+  tech: ["PHP", "MySQL", "JavaScript", "HTML5", "CSS3"],
+  github: "#",
+  live: "https://www.zenwayspaces.com",
+},
 
     // {
     //   title: "SS Builders AR/VR",
@@ -210,14 +219,7 @@ export default function PortfolioPreview() {
     //   github: "https://github.com/Karthik-1274/ssbuild",
     //   live: "https://ssb.free.je/",
     // },
-    {
-  title: "SSVD Events",
-  image: "/projects/ssvd.png",
-  desc: "Real-world image management platform enabling structured browsing of large image collections through responsive and user-friendly interfaces.",
-  tech: ["HTML5", "CSS3","Flask", "JavaScript", "Responsive Design"],
-  github: "https://github.com/Karthik-1274/image-viewer-frontend",
-  live: "https://shreesiddhivinayakaflowerdecorations.netlify.app",
-},
+ 
     {
   title: "NICE School",
   image: "/projects/nice.png",
@@ -226,14 +228,22 @@ export default function PortfolioPreview() {
   github: "#",
   live: "https://niceschool.org",
 },
+ {
+      title: "Wisda Energy",
+      image: "/projects/wisda.png",
+      desc: "Developed and maintained admin panel, responsive website, content management features and UI enhancements.",
+      tech: ["PHP", "MySQL", "JavaScript"],
+      github: "https://github.com/Karthik-1274/Wisda-Energy",
+      live: "https://www.wisda.in/",
+    },
 {
-  title: "Zenway Spaces",
-  image: "/projects/zenway.png",
-  desc: "Professional interior design and execution platform showcasing full home interiors, modular kitchens, wardrobes, 3D visualizations, and turnkey projects with a modern, user-friendly experience.",
-  tech: ["PHP", "MySQL", "JavaScript", "HTML5", "CSS3"],
-  github: "#",
-  live: "https://www.zenwayspaces.com",
-}
+      title: "Dog Breed Prediction",
+      image: "/projects/dogbreed.png",
+      desc: "AI-powered application that predicts dog breeds using TensorFlow and Flask with confidence scores and prediction history.",
+      tech: ["Flask", "TensorFlow", "SQLite"],
+      github: "https://github.com/Karthik-1274/Full-Stack_MiniProject",
+      live: "https://huggingface.co/spaces/Karthik-1274/FullStack-miniproject",
+    }
   ].map((project, index) => (
 
     <div key={index} className="group bg-white/5 border border-white/10 rounded-3xl overflow-hidden backdrop-blur-xl hover:-translate-y-3 hover:border-blue-400/30 transition-all duration-500" > {/* PROJECT IMAGE */} <div className="h-56 overflow-hidden"> <img src={project.image} alt={project.title} className="w-full h-full object-cover group-hover:scale-110 transition duration-700" /> </div> {/* CONTENT */} <div className="p-6"> <h3 className="text-2xl font-bold text-white mb-3"> {project.title} </h3> <p className="text-gray-400 text-sm leading-relaxed mb-5"> {project.desc} </p> {/* TECH STACK */} <div className="flex flex-wrap gap-2 mb-6"> {project.tech.map((item, i) => ( <span key={i} className="px-3 py-1 rounded-full bg-blue-500/10 text-blue-300 text-xs border border-blue-500/20" > {item} </span> ))} </div> {/* BUTTONS */} <div className="flex gap-3">
@@ -249,6 +259,7 @@ export default function PortfolioPreview() {
 <div className="text-center mt-14">
 
   <button
+  onClick={() => navigate("/works")}
     className="px-8 py-4 rounded-2xl bg-white/5 border border-white/10 hover:border-blue-400/40 hover:bg-white/10 transition-all duration-300"
   >
     View All Projects →
